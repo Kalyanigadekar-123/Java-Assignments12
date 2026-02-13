@@ -1,0 +1,334 @@
+
+
+		PART A – THEORY QUESTIONS
+
+Q1)What is LinkedList?
+Ans:-A LinkedList is a linear data structure where elements are stored as nodes, and each node contains:
+1.Data
+2.Reference (address) to the next node
+-Unlike an array, elements are not stored in contiguous memory locations.
+* LinkedList in Java
+-In Java, LinkedList is a class available in the
+-Java Collections Framework
+-and it belongs to the java.util package.
+
+-It implements:
+1.List
+2.Deque
+3.Queue
+-So it can be used as:
+1.List
+2.Stack
+3.Queue
+-Java’s LinkedList is Doubly Linked List, meaning:
+-It stores reference to next node
+-It stores reference to previous node
+*Syntax
+import java.util.LinkedList;
+LinkedList<Integer> list = new LinkedList<>();
+
+-Example
+import java.util.LinkedList;
+public class TestLinkedList {
+    public static void main(String[] args) {
+        
+        LinkedList<String> list = new LinkedList<>();
+        
+        list.add("A");
+        list.add("B");
+        list.add("C");
+        
+        System.out.println(list);
+    }
+}
+- Important Features
+ 1.Dynamic size (no fixed size like array)
+ 2.Fast insertion and deletion
+ 3.Allows duplicate elements
+ 4.Maintains insertion order
+ 5.Allows null values
+
+Q2)Difference between ArrayList and LinkedList.
+Ans:-1)ArrayList:
+-ArrayList is a class of the Java Collections Framework that implements the List interface and is based on a dynamic array. 
+-Elements are stored in contiguous memory locations, which allows fast random access (O(1)) using an index. 
+-However, insertion and deletion operations in the middle are slower (O(n)) because elements need to be shifted. 
+-It uses less memory compared to LinkedList and is best suited for applications where frequent data retrieval and searching operations are required.
+
+2)LinkedList:
+-LinkedList is also a class of the Java Collections Framework that implements the List, Queue, and Deque interfaces and is based on a doubly linked list structure.
+- Each element is stored as a node containing data and references to the next and previous nodes.
+- It does not require contiguous memory and allows faster insertion and deletion (O(1) if the node reference is known), but accessing elements is slower (O(n)) because it requires traversal. 
+-It is more suitable for applications where frequent insertions and deletions are performed.
+
+Q3)What is a HashSet?
+Ans:-
+-A HashSet is a class in Java that implements the Set interface and is used to store unique elements (no duplicates allowed).         
+It is part of the Java Collections Framework
+and is available in the java.util package.
+-A HashSet internally uses a hashing mechanism (based on hash table) to store elements. 
+-It uses the hashCode() and equals() methods to ensure uniqueness of elements.
+-Characteristics
+1.Does not allow duplicate elements
+2.Allows only one null value
+3.Does not maintain insertion order
+4.Unordered collection
+5.Not synchronized (not thread-safe)
+
+* Internal Working
+1.When an element is added:
+2.hashCode() method is called.
+3.Based on hash value, element is stored in a bucket.
+4.If another element has the same hash, equals() method is used to check duplication.
+* Syntax
+import java.util.HashSet;
+HashSet<Integer> set = new HashSet<>();
+
+-Example
+import java.util.HashSet;
+public class TestHashSet {
+    public static void main(String[] args) {
+        HashSet<String> set = new HashSet<>();
+        
+        set.add("A");
+        set.add("B");
+        set.add("A");  // Duplicate
+        
+        System.out.println(set);
+    }
+}
+- When to Use HashSet
+1.When you need unique elements
+2.When order does not matter
+3.When fast insertion, deletion, and search are required
+
+Q4)What is LinkedHashSet?
+Ans:-A LinkedHashSet is a class in Java that implements the Set interface and is used to store unique elements while maintaining insertion order.
+- It is part of the Java Collections Framework
+and is available in the java.util package.
+-It is similar to HashSet, but it additionally maintains a linked list internally to preserve the order in which elements were inserted.
+-Characteristics
+-Does not allow duplicate elements
+-Maintains insertion order
+-Allows one null value
+-Not synchronized (not thread-safe)
+-Slightly slower than HashSet due to ordering maintenance
+
+- Internal Working
+1.LinkedHashSet internally uses:
+2.A Hash table (for storing unique elements)
+3.A Linked list (for maintaining insertion order)
+-So it combines features of:
+1.HashSet (fast performance)
+2.LinkedList (order maintenance)
+
+-Syntax
+import java.util.LinkedHashSet;
+LinkedHashSet<String> set = new LinkedHashSet<>();
+
+- Example
+import java.util.LinkedHashSet;
+public class TestLinkedHashSet {
+    public static void main(String[] args) {
+        
+        LinkedHashSet<String> set = new LinkedHashSet<>();
+        
+        set.add("A");
+        set.add("B");
+        set.add("C");
+        set.add("A");  // Duplicate
+        
+        System.out.println(set);
+    }
+}
+- When to Use LinkedHashSet
+1.When you need unique elements
+2.When insertion order must be preserved
+3.When fast operations are required along with ordering
+
+Q5)What is TreeSet?
+Ans:-A TreeSet is a class in Java that implements the Set interface and stores unique elements in sorted order. 
+-It is part of the Java Collections Framework
+and is available in the java.util package.
+-Unlike HashSet and LinkedHashSet, TreeSet maintains elements in ascending order by default.
+
+- Internal Working
+-TreeSet is internally implemented using a Red-Black Tree (a self-balancing binary search tree).
+Because of this:
+1.Elements are automatically sorted.
+2.Duplicate elements are not allowed.
+3.Performance is slightly slower than HashSet.
+
+-Characteristics
+-Does not allow duplicate elements
+-Does not allow null values
+-Maintains sorted (ascending) order
+-Not synchronized (not thread-safe)
+
+-Sorting in TreeSet
+TreeSet sorts elements using:
+1)Natural sorting (using Comparable interface)
+2)Custom sorting (using Comparator interface)
+- Syntax
+import java.util.TreeSet;
+TreeSet<Integer> set = new TreeSet<>();
+
+- Example
+import java.util.TreeSet;
+public class TestTreeSet {
+    public static void main(String[] args) {
+        
+        TreeSet<Integer> set = new TreeSet<>();
+        
+        set.add(50);
+        set.add(10);
+        set.add(30);
+        set.add(10);  // Duplicate
+        
+        System.out.println(set);
+    }
+}
+- When to Use TreeSet
+1.When you need unique elements
+2.When elements must be stored in sorted order
+3.When you need operations like first(), last(), headSet(), tailSet()
+
+
+		PART B – PROGRAMMING QUESTIONS
+
+Q1)Write a program to reverse a LinkedList.
+Ans:-import java.util.LinkedList;
+import java.util.Iterator;
+import java.util.Scanner;
+public class ReverseExample2 {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        LinkedList<Integer> list = new LinkedList<>();
+
+        System.out.print("Enter number of elements: ");
+        int n = sc.nextInt();
+
+        System.out.println("Enter elements:");
+        for(int i = 0; i < n; i++) {
+            list.add(sc.nextInt());
+        }
+        System.out.println("Original List: " + list);
+
+        System.out.print("Reversed List: ");
+        Iterator<Integer> itr = list.descendingIterator();
+
+        while(itr.hasNext()) {
+            System.out.print(itr.next() + " ");
+        }
+    }
+}
+
+Q2)Write a program to iterate ArrayList using Iterator.
+Ans:-import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Scanner;
+public class IterateArrayList {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Integer> list = new ArrayList<>();
+
+        System.out.print("Enter number of elements: ");
+        int n = sc.nextInt();
+
+        System.out.println("Enter elements:");
+        for(int i = 0; i < n; i++) {
+            list.add(sc.nextInt());
+        }
+        System.out.println("Elements in ArrayList:");
+
+        Iterator<Integer> itr = list.iterator();
+
+        while(itr.hasNext()) {
+            System.out.println(itr.next());
+        }
+    }
+}
+
+Q3)Write a program to sort an ArrayList of integers.
+Ans:-import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Scanner;
+public class SortArrayList {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Integer> list = new ArrayList<>();
+
+        System.out.print("Enter number of elements: ");
+        int n = sc.nextInt();
+
+        System.out.println("Enter elements:");
+        for(int i = 0; i < n; i++) {
+            list.add(sc.nextInt());
+        }
+        System.out.println("Before Sorting: " + list);
+        Collections.sort(list);
+        System.out.println("After Sorting (Ascending): " + list);
+    }
+}
+
+
+Q4)Write a program to remove duplicates from ArrayList.
+Ans:-import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.Scanner;
+public class RemoveDuplicates {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Integer> list = new ArrayList<>();
+
+        System.out.print("Enter number of elements: ");
+        int n = sc.nextInt();
+
+        System.out.println("Enter elements:");
+        for(int i = 0; i < n; i++) {
+            list.add(sc.nextInt());
+        }
+        System.out.println("Original List: " + list);
+        LinkedHashSet<Integer> set = new LinkedHashSet<>(list);
+        ArrayList<Integer> uniqueList = new ArrayList<>(set);
+
+        System.out.println("After Removing Duplicates: " + uniqueList);
+    }
+}
+
+Q5)Write a program to merge two ArrayLists.
+Ans:-import java.util.ArrayList;
+import java.util.Scanner;
+public class MergeArrayLists {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        ArrayList<Integer> list1 = new ArrayList<>();
+        ArrayList<Integer> list2 = new ArrayList<>();
+
+        System.out.print("Enter number of elements in first list: ");
+        int n1 = sc.nextInt();
+
+        System.out.println("Enter elements for first list:");
+        for(int i = 0; i < n1; i++) {
+            list1.add(sc.nextInt());
+        }
+        System.out.print("Enter number of elements in second list: ");
+        int n2 = sc.nextInt();
+
+        System.out.println("Enter elements for second list:");
+        for(int i = 0; i < n2; i++) {
+            list2.add(sc.nextInt());
+        }
+        System.out.println("First List: " + list1);
+        System.out.println("Second List: " + list2);
+        list1.addAll(list2);
+
+        System.out.println("Merged List: " + list1);
+    }
+}
